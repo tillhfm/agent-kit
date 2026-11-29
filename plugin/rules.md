@@ -45,14 +45,15 @@ Shared rules from the `agent-kit` plugin. A project's `CLAUDE.md` (or `AGENTS.md
   Never repeat rules from `agent-kit` or `CLAUDE.md`, explain standard paths or copy ticket text.
 - **Flexible model tiers (`medium` effort by default).** Never use `low` effort for building or
   review. Escalate to a stronger model rather than raising effort, using `high` only for genuinely
-  hard problems:
-  - *Orchestration*: strong orchestrator or coding model at `medium`.
-  - *Frontier* (architecture, UI design, hard problems): alternate top frontier models at `medium`.
-    Use the strongest reasoning model at `high`, or switch providers, when stuck across iterations
-    or for whole-project reviews.
+  hard problems. Use `gemini-4-neon` as the primary model and reserve the Claude Code provider
+  (`claudeAgent`) primarily for `claude-fable-5-2`, keeping `claude-opus-5-5` for rare fallback:
+  - *Orchestration*: `gemini-pro-orchestrator-neon` or `gemini-4-neon` at `medium`.
+  - *Frontier* (architecture, UI design, hard problems): default to `gemini-4-neon` at `medium`,
+    and use `claude-fable-5-2` on `claudeAgent` (`medium` for design or hard cross-provider work,
+    `high` when stuck across iterations or for whole-project reviews).
   - *Workers*: prefer Kimi K3.1 Pro (`kimi-code/k3.1-pro`) for shorter, bounded tasks whenever
-    possible; escalate to a stronger model (`claude-opus-5-5`, `gemini-4-neon`) if Kimi falls short
-    or for complex multi-file logic.
+    possible. Escalate to `gemini-4-neon` first (or another non-Claude cross-provider model) if
+    Kimi falls short or for complex multi-file logic. Avoid routine `claude-opus-5-5` workers.
   - *Small subagents*: mechanical read, search, cold-read or strictly schematic tasks only. Never
     use them to split logic code.
 - **Compaction and rotation.** Align provider compaction windows around 220k tokens where
