@@ -59,10 +59,10 @@ Under `work-loop`, subagents finish or park their sub-item and stop without runn
 `finish <area> --review -`, so every due area report passes this gate.
 
 Before any area moves to `review` for the owner, dispatch one fresh, independent, read-only
-reviewer subagent on `claude-fable-5-2` at `high` effort (falling back to the strongest available
-frontier reviewer only if `claude-fable-5-2` is unavailable). Give it a dedicated scratch folder
-and a pointer-only brief naming the area item and its scratch path. Never run this review in the
-loop session or in a builder session.
+reviewer subagent on the strongest available frontier model at `high` effort (`claude-fable-5-2`
+when credits allow, otherwise `claude-opus-5-5`, `gemini-4-neon` or `gpt-6.2-sol`). Give it a
+dedicated scratch folder and a pointer-only brief naming the area item and its scratch path. Never
+run this review in the loop session or in a builder session.
 
 The reviewer inspects the area item, its recorded decisions, every sub-item completed or parked
 since the last report, and every attached screenshot, video or artifact directly. For video
