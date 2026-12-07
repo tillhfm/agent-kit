@@ -20,8 +20,9 @@ class VisualReviewGateTest(unittest.TestCase):
     def test_ship_passes_visual_evidence_and_cleans_up_after_report(self):
         text = self.read("plugin/skills/ship/SKILL.md")
         self.assertIn("visual evidence line", text)
-        self.assertIn("After the report is posted", text)
-        self.assertIn("git worktree remove", text)
+        self.assertIn("After `finish` completes", text)
+        self.assertIn("git -C <main checkout> worktree remove", text)
+        self.assertIn("skip this step under `atelier`", text)
         self.assertIn("JUnit XML", text)
 
     def test_rules_pin_orchestrator_rotation_and_visual_model_floor(self):

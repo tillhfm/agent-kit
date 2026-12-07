@@ -125,10 +125,11 @@ If stopping early (including after one compaction), post a handover comment with
 remaining, and run `set <sub-item> --state ready`. Under `atelier`, answer with the runner's
 `escalate` status instead of running `set`.
 
-After the report is posted (and, under `ship-for-review`, only after all evidence is attached),
-change out of the worktree directory first (`cd ..`), then remove this session's own worktree
-(`git worktree remove`) and its scratch folder (`rm -rf <scratch>`). Never delete another session's
-worktree or scratch folder.
+After `finish` completes (and, under `ship-for-review`, only after all evidence is attached),
+change out of the worktree, remove this session's own worktree from the main checkout
+(`git -C <main checkout> worktree remove <worktree>`), and remove its scratch folder
+(`rm -rf <scratch>`). Never delete another session's worktree or scratch folder, keep the worktree
+on a handover, and skip this step under `atelier`, where the runner owns worktree cleanup.
 
 ## Area report
 
