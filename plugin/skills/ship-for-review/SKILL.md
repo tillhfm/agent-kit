@@ -19,7 +19,9 @@ runner's output schema. Neither role runs `finish`.
 After the merge, record what the owner needs to judge the result without running anything:
 
 - **Screenshots** of every changed page or state at 390, 768 and 1440 pixels width, taken from the
-  merged code with Playwright. A dark and a light theme each, where the project has both.
+  merged code with Playwright. A dark and a light theme each, where the project has both. Include
+  `2x` close-up crops of changed interactive controls in keyboard `:focus-visible`, selected plus
+  focused, `:hover`, `:active` and coarse touch states alongside the full-page views.
 - **A video** of the flow for an interactive change: a Playwright recording as WebM, under a
   minute, of the steps a user takes.
 - **No UI**: the text, the output or the file that was made, quoted or attached.

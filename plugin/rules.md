@@ -41,25 +41,29 @@ Shared rules from the `agent-kit` plugin. A project's `CLAUDE.md` (or `AGENTS.md
   temporary files to fixed paths like `/tmp/report.md`.
 - **Pointer-only briefs (5 to 8 lines).** Every agent-to-agent brief and start prompt lists only:
   (1) item ID or one-sentence goal, (2) role or skill, (3) deviations or constraints not in the
-  tracker item, (4) worktree and scratch paths (plus the required status line for loop workers).
-  Never repeat rules from `agent-kit` or `CLAUDE.md`, explain standard paths or copy ticket text.
+  tracker item, (4) worktree and scratch paths (plus visual evidence folder or live preview URL on
+  UI or visual review briefs, and the required status line for loop workers). Never repeat rules
+  from `agent-kit` or `CLAUDE.md`, explain standard paths or copy ticket text.
 - **Flexible model tiers (`medium` effort by default).** Never use `low` effort for building or
   review. Escalate to a stronger model rather than raising effort, using `high` only for genuinely
-  hard problems. Use `gemini-4-neon` as the primary model and reserve the Claude Code provider
-  (`claudeAgent`) primarily for `claude-fable-5-2`, keeping `claude-opus-5-5` for rare fallback:
+  hard problems or whole-project audits. Rotate across `gemini-4-neon`, `claude-opus-5-5` and
+  `gpt-6.2-sol` at `medium` according to available quota, and use `claude-fable-5-2` when credits
+  allow:
   - *Orchestration*: `gemini-pro-orchestrator-neon` or `gemini-4-neon` at `medium`.
-  - *Frontier* (architecture, UI design, hard problems): default to `gemini-4-neon` at `medium`,
-    and use `claude-fable-5-2` on `claudeAgent` (`medium` for design or hard cross-provider work,
-    `high` when stuck across iterations or for whole-project reviews).
+  - *Frontier* (architecture, UI design, hard problems, cross-provider visual reviews):
+    `gemini-4-neon`, `claude-opus-5-5` or `gpt-6.2-sol` at `medium` by available quota, or
+    `claude-fable-5-2` (`medium` for design or hard cross-provider work, `high` when stuck across
+    iterations or for whole-project audits).
   - *Workers*: prefer Kimi K3.1 Pro (`kimi-code/k3.1-pro`) for shorter, bounded tasks whenever
-    possible. Escalate to `gemini-4-neon` first (or another non-Claude cross-provider model) if
-    Kimi falls short or for complex multi-file logic. Avoid routine `claude-opus-5-5` workers.
+    possible. Escalate to `gemini-4-neon`, `claude-opus-5-5` or `gpt-6.2-sol` at `medium` for
+    complex multi-file logic, client proof builds or cross-provider reviews.
   - *Small subagents*: mechanical read, search, cold-read or strictly schematic tasks only. Never
-    use them to split logic code.
+    use them to split logic code or to run UI or visual reviews (including `claude-sonnet-5-5` and
+    `gemini-3.8-flash`).
 - **Compaction and rotation.** Align provider compaction windows around 220k tokens where
   configurable. A subagent hands over in a tracker comment and ends after at most one compaction.
-  An orchestrator keeps no durable state in chat and rotates cleanly around 150k tokens or after
-  one compaction.
+  An orchestrator keeps no durable state in chat and rotates cleanly into a fresh thread after at
+  most 2 waves, 15 runs, ~150k tokens or 1 compaction, leaving a compact handover pointer.
 
 ## Work items
 

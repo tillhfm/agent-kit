@@ -44,7 +44,11 @@ Observe the result yourself in a fresh run after the last edit. Cover every diff
 - Failing reproduction now passes.
 - Local CI checks pass on all touched modules.
 - New logic with branches, loops, parsers, money or security has one focused red-then-green test.
-- UI or runtime changes are observed live where they run. Mocked tests do not prove them.
+- UI or runtime changes are observed live where they run. Mocked tests and green JUnit XML files do
+  not prove visual appearance. For UI or rendered visual diffs, capture fresh `HEAD` screenshots in
+  the scratch folder covering changed viewports, coarse touch, keyboard `:focus-visible`, selected
+  plus focused, `:hover`, `:active` and `2x` close-up crops of changed controls before requesting
+  review.
 
 Verify every subagent claim against the diff and your own run. If nothing can prove the change,
 stop under "Blocked".
@@ -58,7 +62,9 @@ stop under "Blocked".
   fresh session running `change-review`, preferably on a different provider than the builder. Use
   the project guide's cross-provider dispatch mechanism when available, or fall back to a fresh
   subagent on the current provider. Pass a pointer-only brief: base ref, diff command, item ID or
-  brief, and nothing of the builder's reasoning. The reviewer never edits the checkout.
+  brief, visual evidence line (scratch screenshot folder and live preview URL or command when UI or
+  visual surfaces changed), and nothing of the builder's reasoning. Never route UI or visual reviews
+  to small models. The reviewer never edits the checkout.
 - **Triage every finding against the code:**
   - *Blocking or should fix*: fix minimally and re-run proof.
   - *Minor or out of scope*: decline in one line with reason in the report. File any discovered bug
@@ -94,7 +100,9 @@ Merge only when all hold on the latest commit:
 - Branch is up to date and mergeable.
 
 Use `github-flow`'s merge method. Never use `--admin`, disable rules or pass `--no-verify`. Without
-a remote, merge locally after checks and delete the branch.
+a remote, merge locally after checks and delete the branch. After the merge succeeds, remove this
+session's own worktree (`git worktree remove`) and its scratch folder (`rm -rf <scratch>`). Never
+delete another session's worktree or scratch folder.
 
 ## 7. Report
 
