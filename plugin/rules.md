@@ -63,7 +63,8 @@ Shared rules from the `agent-kit` plugin. A project's `CLAUDE.md` (or `AGENTS.md
 - **Compaction and rotation.** Align provider compaction windows around 220k tokens where
   configurable. A subagent hands over in a tracker comment and ends after at most one compaction.
   An orchestrator keeps no durable state in chat and rotates cleanly into a fresh thread after at
-  most 2 waves, 15 runs, ~150k tokens or 1 compaction, leaving a compact handover pointer.
+  most 2 build iterations, 15 turns, about 150k tokens or 1 compaction, leaving a compact handover
+  pointer.
 
 ## Work items
 

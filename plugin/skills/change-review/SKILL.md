@@ -54,10 +54,10 @@ in-game HUDs or editors):
     (`hasTouch: true`).
   - Real keyboard `Tab` focus (`:focus-visible`), selected and focused simultaneously, `:hover`,
     `:active` and sticky-header scroll edges.
-  - Tight `2x` DPR element close-up crops of every changed control, tab bar, toolbar row, list
-    header or focus ring, not only full-page rest shots.
+  - Tight `2x` device pixel ratio close-up crops of every changed control, tab bar, toolbar row,
+    list header or focus ring, not only full-page rest shots.
 - **Block when visual proof is missing.** If no screenshots exist and you cannot render the branch
-  live, mark a blocking finding under **Item** and never approve the change.
+  live, file a blocking finding under **Correctness** and never approve the change.
 
 ## Result
 

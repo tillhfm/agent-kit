@@ -23,12 +23,12 @@ Never dump raw logs into an LLM context.
 
 1. **Deterministic extractor (main session only):** Write and run one read-only extractor script
    inside a dedicated scratch folder to collect all raw summaries:
-   - Local and remote session transcripts: separate pure human prompts from automated briefs,
-     exclude 0-turn stubs and native subagent rows lacking tool records (`item_count < 3` in T3
-     SQLite) from tool-usage denominators, verify host tool availability before classifying shell
-     patterns as violations, classify true `rate_limit`, `billing_error` and `api_error` separately
-     from `compact_boundary`, and count `root_turn` or `countsForRun: true` failures separately
-     from non-fatal shell exit codes.
+   - Local and remote session transcripts: separate pure human prompts from automated briefs and
+     exclude 0-turn stubs. Exclude native subagent rows lacking tool records (`item_count < 3` in
+     T3 SQLite) from tool-usage denominators. Verify host tool availability before classifying
+     shell commands as violations. Classify true `rate_limit`, `billing_error` and `api_error`
+     separately from `compact_boundary`, and count `root_turn` or `countsForRun: true` failures
+     separately from non-fatal shell exit codes.
    - Git history on `origin/main` (commits by type, releases, reverts) separately from local
      branches, worktrees and scratch leftovers.
    - Tracker metrics: CLI latency, payload sizes, open or stalled items, and direct owner
