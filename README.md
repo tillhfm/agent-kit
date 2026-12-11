@@ -33,9 +33,9 @@ one line per class with a provider, a model family and an effort for each provid
 ```markdown
 # Models
 
-- light: claudeAgent sonnet medium; antigravity Gemini Flash medium
+- light: claudeAgent sonnet high; antigravity Gemini Hydrogen medium
 - standard: claudeAgent opus medium; antigravity Gemini Neon medium
-- heavy: claudeAgent fable medium
+- heavy: claudeAgent opus xhigh; antigravity Gemini Neon high
 ```
 
 Run the tests with `python3 -m unittest discover -s tests`.
