@@ -44,22 +44,19 @@ Shared rules from the `agent-kit` plugin. A project's `CLAUDE.md` (or `AGENTS.md
   tracker item, (4) worktree and scratch paths (plus visual evidence folder or live preview URL on
   UI or visual review briefs, and the required status line for loop workers). Never repeat rules
   from `agent-kit` or `CLAUDE.md`, explain standard paths or copy ticket text.
-- **Flexible model tiers (`medium` effort by default).** Never use `low` effort for building or
-  review. Escalate to a stronger model rather than raising effort, using `high` only for genuinely
-  hard problems or whole-project audits. Rotate across `gemini-4-neon`, `claude-opus-5-5` and
-  `gpt-6.2-sol` at `medium` according to available quota, and use `claude-fable-5-2` when credits
-  allow:
-  - *Orchestration*: `gemini-pro-orchestrator-neon` or `gemini-4-neon` at `medium`.
-  - *Frontier* (architecture, UI design, hard problems, cross-provider visual reviews):
-    `gemini-4-neon`, `claude-opus-5-5` or `gpt-6.2-sol` at `medium` by available quota, or
-    `claude-fable-5-2` (`medium` for design or hard cross-provider work, `high` when stuck across
-    iterations or for whole-project audits).
-  - *Workers*: prefer Kimi K3.1 Pro (`kimi-code/k3.1-pro`) for shorter, bounded tasks whenever
-    possible. Escalate to `gemini-4-neon`, `claude-opus-5-5` or `gpt-6.2-sol` at `medium` for
-    complex multi-file logic, client proof builds or cross-provider reviews.
-  - *Small subagents*: mechanical read, search, cold-read or strictly schematic tasks only. Never
-    use them to split logic code or to run UI or visual reviews (including `claude-sonnet-5-5` and
-    `gemini-3.8-flash`).
+- **Three model classes (`medium` effort by default).** *Light*: bounded tasks (ops, reports,
+  docs, simple fixes) and mechanical read, search, cold-read or schematic work. *Standard*:
+  orchestration, implementation and review. *Heavy*: graphic and UI design, architecture, problems
+  stuck across iterations and whole-project audits. Never use a light model to split logic code or
+  to run a UI or visual review. Never use `low` effort for building or review. Escalate to a
+  stronger class rather than raising effort, and use `high` only in the heavy class.
+- **Models come from the developer.** `~/.agent-kit/models.md` names a model family and an effort
+  per class for each provider the developer uses. Always pick the newest model of a family. When
+  the file is missing, or the harness offers a provider the file lacks, list the providers the
+  harness offers (several in T3 Code, one in Claude Code or Antigravity) and ask the developer in
+  chat for each class's model and effort. Write the answer to the file before choosing a model. A
+  project's model guide narrows this choice. An unattended run without the file follows the
+  project's model guide.
 - **Compaction and rotation.** Align provider compaction windows around 220k tokens where
   configurable. A subagent hands over in a tracker comment and ends after at most one compaction.
   An orchestrator keeps no durable state in chat and rotates cleanly into a fresh thread after at

@@ -26,37 +26,17 @@ runs it. A change that must reach the next session at once is fetched by hand fr
 folder: `claude plugin marketplace update agent-kit` and `claude plugin update agent-kit@agent-kit
 --scope project`.
 
-`kimi.plugin.json` at the root installs the same plugin in Kimi Code: `/plugins install
-https://github.com/tillhfm/agent-kit`, once per user and machine. The manifest contributes
-`plugin/rules.md` to the system prompt and runs the format hook after `Edit` and `Write`; the
-skills are the same.
+Each developer keeps the models of the three model classes in `~/.agent-kit/models.md`, outside
+any project. An agent asks for them in chat when the file is missing and writes the answer there,
+one line per class with a provider, a model family and an effort for each provider:
 
-Codex installs it from the same marketplace, once per user and machine: `codex plugin marketplace
-add tillhfm/agent-kit --ref main` and `codex plugin add agent-kit@agent-kit`. That brings the
-skills. Codex runs no plugin hooks, so `plugin/rules.md` reaches a Codex session only through a user
-hook in `~/.codex/hooks.json`, which Codex runs once the owner has trusted it in Codex's own
-interface:
+```markdown
+# Models
 
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$HOME/.codex/plugins/cache/agent-kit/agent-kit/local/hooks/rules.py\" SessionStart",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  }
-}
+- light: claudeAgent sonnet medium; antigravity Gemini Flash medium
+- standard: claudeAgent opus medium; antigravity Gemini Neon medium
+- heavy: claudeAgent fable medium
 ```
-
-The format hook has no Codex form: a Codex session runs the project's format command itself, and
-the project's build checks the result.
 
 Run the tests with `python3 -m unittest discover -s tests`.
 

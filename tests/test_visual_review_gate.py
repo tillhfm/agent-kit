@@ -28,7 +28,8 @@ class VisualReviewGateTest(unittest.TestCase):
     def test_rules_pin_orchestrator_rotation_and_visual_model_floor(self):
         text = self.read("plugin/rules.md")
         self.assertIn("2 build iterations, 15 turns", text)
-        self.assertIn("claude-sonnet-5-5", text)
+        self.assertIn("Never use a light model to split logic code", text)
+        self.assertIn("`~/.agent-kit/models.md`", text)
 
 
 if __name__ == "__main__":
