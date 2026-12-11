@@ -44,12 +44,12 @@ Shared rules from the `agent-kit` plugin. A project's `CLAUDE.md` (or `AGENTS.md
   tracker item, (4) worktree and scratch paths (plus visual evidence folder or live preview URL on
   UI or visual review briefs, and the required status line for loop workers). Never repeat rules
   from `agent-kit` or `CLAUDE.md`, explain standard paths or copy ticket text.
-- **Three model classes (`medium` effort by default).** *Light*: bounded tasks (ops, reports,
+- **Three model classes.** *Light*: bounded tasks (ops, reports,
   docs, simple fixes) and mechanical read, search, cold-read or schematic work. *Standard*:
   orchestration, implementation and review. *Heavy*: graphic and UI design, architecture, problems
   stuck across iterations and whole-project audits. Never use a light model to split logic code or
-  to run a UI or visual review. Never use `low` effort for building or review. Escalate to a
-  stronger class rather than raising effort, and use `high` only in the heavy class.
+  to run a UI or visual review. Never use `low` effort for building or review. Use the effort the
+  model guide names for a class, and escalate to a stronger class rather than raising it.
 - **Models come from the developer.** `~/.agent-kit/models.md` names a model family and an effort
   per class for each provider the developer uses. Always pick the newest model of a family. When
   the file is missing, or the harness offers a provider the file lacks, list the providers the
