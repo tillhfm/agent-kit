@@ -28,7 +28,7 @@ folder: `claude plugin marketplace update agent-kit` and `claude plugin update a
 
 Each developer keeps the models of the three model classes in `~/.agent-kit/models.md`, outside
 any project. An agent asks for them in chat when the file is missing and writes the answer there,
-one line per class and provider with a model family and an effort:
+one line per class with a provider, a model family and an effort for each provider:
 
 ```markdown
 # Models

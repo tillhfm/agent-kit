@@ -26,8 +26,8 @@ progress in percent as rounds complete.
 
 ## 2. Round 0: Audit and blueprint
 
-Start a fresh, read-only reviewer on the strongest reasoning or frontier model available (`high`
-effort when supported). Pass the target scope, relevant design or architecture docs (`DESIGN.md`,
+Start a fresh, read-only reviewer on the strongest heavy-class model (`high` effort when
+supported). Pass the target scope, relevant design or architecture docs (`DESIGN.md`,
 `CONVENTIONS.md`, domain specs) and any owner hypothesis to evaluate critically.
 
 Require three outputs:
