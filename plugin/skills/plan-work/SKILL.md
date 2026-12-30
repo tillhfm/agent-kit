@@ -14,14 +14,18 @@ size of a session. A new area item is created only for a big new thing or a heav
 Anything the code, the running system, the tracker, GitHub or a vendor's docs can answer is the
 agent's to look up, never a question. A version or a measured number carries its date.
 
+With `atelier`, read Areas and Tasks with `atelier --json area <id>` and
+`atelier --json task <id>`. Read the frontier with `atelier --json frontier`.
+
 ## Rounds of questions
 
 A plan is a tree of decisions: each answer opens the decisions that hang off it.
 
 1. Collect the frontier: every open decision whose prerequisites are settled. A question whose
    answer depends on another open question waits for a later round.
-2. Ask the whole frontier in the chat as one numbered list, as the rules on the question round
-   describe: the facts, two to four options with their consequence, the recommended option first.
+2. Ask the whole frontier in the chat as one numbered list with lettered options `[a-z]`, as the
+   rules on the question round describe: plain context without assuming technical knowledge, the
+   facts, two to four options with their consequence, the recommended option first.
 3. Read the answers as they are. A free-text answer can change the tree, add a rule or overrule an
    earlier decision. An answer that contradicts something already written (a guide, a skill, an
    item) is a question for the next round, not a silent edit.
@@ -53,6 +57,15 @@ Summarise the plan in a few lines and have the owner confirm it in the chat. The
   the two sub-items, never a sentence.
 - **Sub-items queued for later**, such as work that waits for the owner's look at this iteration,
   stay in `idea`.
+
+With `atelier`, record each decision as an Area ruling comment with
+`atelier --json comment --type area --id <area> --kind ruling --body -`. Create a new Area with
+`atelier --json area create --project <project> --title T --description -`. Create each Task with
+`atelier --json task create --area <area> --title T --repo <repository> --tier <tier> --brief -`.
+The tier is `orchestration`, `frontier`, `worker` or `small`. Tasks default to `ready`. The owner
+resumes the Area in Atelier after answering. Do not run `atelier --json area resume` with an agent
+token because Atelier permits it only for admin. The runner dispatches the Task, so do not offer or
+start a build session.
 
 A design direction (a new `DESIGN.md`, a design proposal) ends with a review. Its session uses the
 `frontend-design` skill where the project enables it.

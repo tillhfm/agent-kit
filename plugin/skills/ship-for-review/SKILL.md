@@ -9,12 +9,20 @@ Follow `ship` from the start to the merge, with its proof, review and merge gate
 differs: the owner looks at the result in the area report and accepts it or asks for another
 iteration.
 
+With `atelier`, the builder stops after opening the pull request. Atelier owns the merge. Its
+delivery packager collects the evidence after the merge and uploads files with
+`atelier --json attach <file>`. The packager returns the media references and summary in the
+runner's output schema. Neither role runs `finish`.
+
 ## Evidence for the look
 
 After the merge, record what the owner needs to judge the result without running anything:
 
-- **Screenshots** of every changed page or state at 390, 768 and 1440 pixels width, taken from the
-  merged code with Playwright. A dark and a light theme each, where the project has both.
+- **Screenshots** of every changed page or state at `390`, `768`, `1024` and `1440` pixels width,
+  taken from the merged code with Playwright. A dark and a light theme each, where the project has
+  both. Include `2x` device pixel ratio close-up crops of changed interactive controls in keyboard
+  `:focus-visible`, selected plus focused, `:hover`, `:active` and coarse touch states alongside
+  the full-page views.
 - **A video** of the flow for an interactive change: a Playwright recording as WebM, under a
   minute, of the steps a user takes.
 - **No UI**: the text, the output or the file that was made, quoted or attached.

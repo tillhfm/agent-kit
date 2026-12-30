@@ -3,12 +3,15 @@
 A Claude Code plugin marketplace with one plugin, `agent-kit`: the agent rules every project shares.
 
 - `plugin/rules.md` holds the shared rules. A SessionStart and a SubagentStart hook put it into the
-  context of every session and every subagent.
+  context of every session and every subagent, in parts of whole sections under 9,000 characters
+  each, because Claude Code shows a longer hook output only as a short preview. The hooks ask for
+  one part more than the rules fill, and `tests/test_rules.py` fails once they fill the last.
 - `plugin/hooks/format.py` formats and lints each file an agent edits, with the commands of the
   project's `.agent-kit.json`. It writes into the context only when it changed the file or found
   something.
-- `plugin/skills` holds `setup`, `fix`, `change-review`, `github-flow`, and the workflow skills
-  `ship`, `ship-for-review`, `work-loop` and `plan-work`.
+- `plugin/skills` holds `setup`, `fix`, `change-review`, `github-flow`, `wording`, `retro`, and
+  the workflow skills `ship`, `ship-for-review`, `work-loop`, `plan-work` and `ping-pong`. `wording`
+  is the standard for every text a user reads in an interface, a message or a log.
 - `plugin/scripts/tracker` is the local tracker: work items as Markdown files under
   `~/.agent-kit/<repository>/`, for a project that `.agent-kit.json` sets to `"tracker": "local"`.
 - `plugin/templates` holds the files `setup` copies into a project.
@@ -22,6 +25,18 @@ ten minutes of its first message, with the git credentials the machine stores, a
 runs it. A change that must reach the next session at once is fetched by hand from the project's
 folder: `claude plugin marketplace update agent-kit` and `claude plugin update agent-kit@agent-kit
 --scope project`.
+
+Each developer keeps the models of the three model classes in `~/.agent-kit/models.md`, outside
+any project. An agent asks for them in chat when the file is missing and writes the answer there,
+one line per class with a provider, a model family and an effort for each provider:
+
+```markdown
+# Models
+
+- light: claudeAgent sonnet high; antigravity Gemini Hydrogen medium
+- standard: claudeAgent opus medium; antigravity Gemini Neon medium
+- heavy: claudeAgent opus xhigh; antigravity Gemini Neon high
+```
 
 Run the tests with `python3 -m unittest discover -s tests`.
 
