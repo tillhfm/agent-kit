@@ -17,7 +17,11 @@ def run(*args):
 
 def hook_parts(event):
     with open(os.path.join(PLUGIN, "hooks", "hooks.json")) as f:
-        commands = [h["command"] for h in json.load(f)["hooks"][event][0]["hooks"]]
+        commands = [
+            h["command"]
+            for h in json.load(f)["hooks"][event][0]["hooks"]
+            if "rules.py" in h["command"]
+        ]
     return [c.rsplit(" ", 1)[1] for c in commands]
 
 
